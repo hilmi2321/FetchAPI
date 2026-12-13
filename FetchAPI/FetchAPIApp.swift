@@ -15,3 +15,8 @@ struct FetchAPIApp: App {
         }
     }
 }
+struct FetchAPIApp_Previews: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
+}

@@ -8,17 +8,27 @@
 import SwiftUI
 
 struct ContentView: View {
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView{
+            MoviesList()
+                .tabItem{
+                    Image(systemName: "film.stack")
+                    Text("Film")
+     
+                }
+            TVList()
+                .tabItem{
+                    Image(systemName: "tv")
+                    Text("TV")
+                }
+            FavoritesView()
+                .tabItem {
+                    Image(systemName: "heart.fill")
+                    Text("Favorite")
+                }
+            
         }
-        .padding()
     }
 }
 
-#Preview {
-    ContentView()
-}
