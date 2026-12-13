@@ -40,6 +40,12 @@ Titik masuk aplikasi ada di `FetchAPI/FetchAPIApp.swift`; navigasi tab utama ber
 
 Aplikasi memerlukan koneksi internet untuk mengambil data dan poster dari TMDB.
 
+### Konfigurasi TMDB API key
+
+Key dibaca dari `TMDB_API_KEY` di `FetchAPI/Config/Secrets.xcconfig`. File ini diabaikan oleh Git. Saat menyiapkan checkout baru, salin `FetchAPI/Config/Secrets.example.xcconfig` menjadi `FetchAPI/Config/Secrets.xcconfig`, lalu isi key TMDB milikmu.
+
+Key yang dimasukkan ke aplikasi iOS tetap dapat diekstrak dari app bundle. Untuk distribusi publik, gunakan backend perantara agar key tidak dikirim ke aplikasi klien.
+
 ## Screenshot
 
 Screenshot berikut diambil dari tampilan aplikasi pada iPhone 16 Pro Simulator.

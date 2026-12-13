@@ -21,7 +21,10 @@ class MovieListViewModel: ObservableObject {
         isLoading = true
         defer { isLoading = false }
 
-        let apiKey = "e5468a8a3b19b15832e27544ac47ac35"
+        guard let apiKey = TMDBConfiguration.apiKey else {
+            print("Missing TMDB_API_KEY. Set it in FetchAPI/Secrets.xcconfig.")
+            return
+        }
         let language = "en-US"
         let page = currentPage + 1
         var components = URLComponents(string: "https://api.themoviedb.org/3/discover/movie")

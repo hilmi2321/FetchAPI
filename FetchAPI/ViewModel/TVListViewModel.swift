@@ -11,7 +11,10 @@ import Combine
 class TVListViewModel:ObservableObject{
     @Published var tvs: [TV] = []
     func fetchTV() async {
-        let apiKey = "e5468a8a3b19b15832e27544ac47ac35"
+        guard let apiKey = TMDBConfiguration.apiKey else {
+            print("Missing TMDB_API_KEY. Set it in FetchAPI/Secrets.xcconfig.")
+            return
+        }
         var components = URLComponents(string: "https://api.themoviedb.org/3/discover/tv")
         components?.queryItems = [
             URLQueryItem(name: "api_key", value: apiKey),
